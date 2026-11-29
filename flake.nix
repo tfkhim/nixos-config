@@ -106,7 +106,7 @@
         system = "x86_64-linux";
         format = "vm";
         modules = [
-          self.nixosModules.sway-desktop
+          self.nixosModules.desktop
           (
             {
               config,
@@ -128,9 +128,11 @@
               users.users.nixos.password = "nixos";
 
               home-manager.users.nixos.imports = [
-                self.homeManagerModules.sway-desktop
+                self.homeManagerModules.desktop
                 {
                   home.stateVersion = config.system.stateVersion;
+
+                  custom.tfkhim.desktops.startOnTTYLogin = "sway";
                 }
               ];
 
