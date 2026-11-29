@@ -48,7 +48,16 @@ let
       '';
     in
     pkgs.symlinkJoin {
-      inherit (dockerPackage) name version meta;
+      # TODO: Manually specifying all attributes is fragile. It broke
+      # already once due to an external change that made the man attribute
+      # required and was hard to debug. Is there a list of all required
+      # derivation attributes that can be used to do this automatically?
+      inherit (dockerPackage)
+        name
+        version
+        meta
+        man
+        ;
 
       paths = [
         wrapper
